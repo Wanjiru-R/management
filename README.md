@@ -1,4 +1,7 @@
+
  🏥 Hospital Queue & Billing Management System
+
+# 🏥 Hospital Queue & Billing Management 
 
 A modern, responsive hospital management platform designed to streamline patient registration, departmental queue management, clinical workflows, pharmacy operations, billing and patient notifications.
 
@@ -98,6 +101,11 @@ The platform supports the patient journey from registration to consultation, bil
 | Africa's Talking | SMS notifications |
 
 
+
+| Lucide React | Icons |
+| Git & GitHub | Version control |
+
+
 ---
 
 ## 🏗️ System Architecture
@@ -176,7 +184,10 @@ Install the following before running the project:
 ### 1. Clone the repository
 
 ```bash
+
+git clone https://github.com/Wanjiru-R/hospital-queue-billing-sy
 git clone https://github.com/Wanjiru-R/hospital-queue-billing-system.git
+
 
 cd hospital-queue-billing-system
 ```
@@ -387,12 +398,19 @@ git push origin feature/your-feature
 This project is currently available for educational and development purposes. A formal open-source license can be added when the project's distribution terms are decided.
 
 ## 👩‍💻 Author
-
+ 
 **Risper Wanjiru**
 
 Software Developer | Full-Stack Development
 
 - GitHub: [YOUR GITHUB PROFILE](https://github.com/Wanjiru-R)
+
+**YOUR NAME**
+
+Software Developer | Full-Stack Development
+
+- GitHub: [YOUR GITHUB PROFILE](https://github.com/YOUR_USERNAME)
+
 - Project: Hospital Queue & Billing Management System
 
 ---
