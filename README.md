@@ -403,13 +403,13 @@ This project is currently available for educational and development purposes. A 
 
 Software Developer | Full-Stack Development
 
-- GitHub: [YOUR GITHUB PROFILE](https://github.com/Wanjiru-R)
+- GitHub: (https://github.com/Wanjiru-R)
 
-**YOUR NAME**
+**Risper Wanjiru**
 
 Software Developer | Full-Stack Development
 
-- GitHub: [YOUR GITHUB PROFILE](https://github.com/YOUR_USERNAME)
+- GitHub: (https://github.com/Wanjiru-R)
 
 - Project: Hospital Queue & Billing Management System
 
