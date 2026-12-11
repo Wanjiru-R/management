@@ -23,7 +23,7 @@ class SoftDeleteManager(models.Manager):
 
 
 class BaseModel(models.Model):
-    """UUID pk, timestamps and soft delete for every MediFlow model."""
+   
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -66,12 +66,12 @@ class BaseModel(models.Model):
         self.save(update_fields=["deleted_at", "updated_at"])
 
     def hard_delete(self):
-        """Permanent removal. Keep for legal erasure requests, not routine use."""
+ 
         super().delete()
 
 
 class NumberSequence(models.Model):
-    """Race-safe counters for patient numbers, visit numbers, queue tickets."""
+  
 
     name = models.CharField(max_length=100, unique=True)
     last_value = models.PositiveIntegerField(default=0)
