@@ -10,7 +10,7 @@ from django.utils import timezone
 from core.models import BaseModel, NumberSequence
 
 
-class Patient(BaseModel):
+class Patient(models.Model):
     class Sex(models.TextChoices):
         MALE = "M", "Male"
         FEMALE = "F", "Female"
@@ -82,8 +82,8 @@ class Patient(BaseModel):
         super().save(*args, **kwargs)
 
 
-class Visit(BaseModel):
-    """One hospital attendance. Triage, consultation, pharmacy and billing all link here."""
+class Visit(models.Model):
+   
 
     class VisitType(models.TextChoices):
         OUTPATIENT = "outpatient", "Outpatient"
