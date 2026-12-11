@@ -79,9 +79,9 @@ class StockBatch(BaseModel):
                 name="unique_batch_per_drug",
             ),
             models.CheckConstraint(
-                check=Q(quantity_remaining__lte=models.F("quantity_received")),
+                condition=Q(quantity_remaining__lte=models.F("quantity_received")),
                 name="remaining_not_above_received",
-            ),
+        ),
         ]
 
     def __str__(self):
