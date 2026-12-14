@@ -1,4 +1,5 @@
 from django.db import models
+from core.models import BaseModel
 
 # Create your models here.
 from django.conf import settings
@@ -7,7 +8,7 @@ from django.db import models
 
 
 
-class SMSTemplate(models.Model):
+class SMSTemplate(BaseModel):
     """Message text with {placeholders}, e.g.
     'Hello {patient_name}, your visit {visit_number} is confirmed.'"""
 
@@ -20,7 +21,7 @@ class SMSTemplate(models.Model):
         return self.name
 
 
-class SMSLog(models.Model):
+class SMSLog(BaseModel):
     class Status(models.TextChoices):
         PENDING = "pending", "Pending"
         SENT = "sent", "Sent"
@@ -50,9 +51,11 @@ class SMSLog(models.Model):
     )
 
     class Meta:
+        ordering = ["-created_at"]
+        indexes = [models.Index(fields=["status", "created_at"])]
 
 
-class ScheduledSMS(models.Model):
+class ScheduledSMS(BaseModel):
     """Future messages: follow-up reminders, collect-your-results notices."""
 
     class Status(models.TextChoices):

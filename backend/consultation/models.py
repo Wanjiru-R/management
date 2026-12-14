@@ -1,4 +1,5 @@
 from django.db import models
+from core.models import BaseModel
 
 # Create your models here.
 from django.conf import settings
@@ -7,7 +8,7 @@ from django.db import models
 
 
 
-class Consultation(models.Model):
+class Consultation(BaseModel):
     class Status(models.TextChoices):
         IN_PROGRESS = "in_progress", "In progress"
         COMPLETED = "completed", "Completed"
@@ -33,7 +34,7 @@ class Consultation(models.Model):
         return f"Consultation {self.visit.visit_number}"
 
 
-class Diagnosis(models.Model):
+class Diagnosis(BaseModel):
     class Kind(models.TextChoices):
         PRIMARY = "primary", "Primary"
         SECONDARY = "secondary", "Secondary"
@@ -50,7 +51,7 @@ class Diagnosis(models.Model):
         return f"{self.icd10_code} {self.description}".strip()
 
 
-class Prescription(models.Model):
+class Prescription(BaseModel):
     class Status(models.TextChoices):
         PENDING = "pending", "Pending"
         PARTIAL = "partial", "Partially dispensed"
@@ -62,7 +63,7 @@ class Prescription(models.Model):
     notes = models.CharField(max_length=255, blank=True)
 
 
-class PrescriptionItem(models.Model):
+class PrescriptionItem(BaseModel):
     prescription = models.ForeignKey(Prescription, on_delete=models.CASCADE, related_name="items")
     drug = models.ForeignKey("pharmacy.Drug", on_delete=models.PROTECT)
     dose = models.CharField(max_length=50)             # "1 tablet"
@@ -80,7 +81,7 @@ class PrescriptionItem(models.Model):
         return max(self.quantity - self.quantity_dispensed, 0)
 
 
-class LabTest(models.Model):
+class LabTest(BaseModel):
     """Lab catalogue; the price feeds billing."""
 
     code = models.CharField(max_length=20, unique=True)
@@ -96,7 +97,7 @@ class LabTest(models.Model):
         return self.name
 
 
-class LabRequest(models.Model):
+class LabRequest(BaseModel):
     class Status(models.TextChoices):
         REQUESTED = "requested", "Requested"
         SAMPLE_TAKEN = "sample_taken", "Sample collected"
@@ -117,7 +118,7 @@ class LabRequest(models.Model):
     resulted_at = models.DateTimeField(null=True, blank=True)
 
 
-class Referral(models.Model):
+class Referral(BaseModel):
     consultation = models.ForeignKey(Consultation, on_delete=models.CASCADE, related_name="referrals")
     facility = models.CharField(max_length=150)
     specialty = models.CharField(max_length=100, blank=True)

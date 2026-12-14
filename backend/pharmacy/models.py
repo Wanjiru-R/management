@@ -1,4 +1,5 @@
 from django.db import models
+from core.models import BaseModel
 
 # Create your models here.
 from decimal import Decimal
@@ -12,7 +13,7 @@ from django.utils import timezone
 
 
 
-class Drug(models.Model):
+class Drug(BaseModel):
     class Form(models.TextChoices):
         TABLET = "tablet", "Tablet"
         CAPSULE = "capsule", "Capsule"
@@ -56,7 +57,7 @@ class Drug(models.Model):
         )
 
 
-class StockBatch(models.Model):
+class StockBatch(BaseModel):
     drug = models.ForeignKey(Drug, on_delete=models.PROTECT, related_name="batches")
     batch_number = models.CharField(max_length=50)
     expiry_date = models.DateField(db_index=True)
@@ -71,6 +72,7 @@ class StockBatch(models.Model):
     )
 
     class Meta:
+        ordering = ["expiry_date", "created_at"]   # first-expiry-first-out
         constraints = [
             models.UniqueConstraint(
                 fields=["drug", "batch_number"],
@@ -91,7 +93,7 @@ class StockBatch(models.Model):
         return self.expiry_date <= timezone.localdate()
 
 
-class StockMovement(models.Model):
+class StockMovement(BaseModel):
     """Append-only ledger: every change to stock leaves a row here."""
 
     class Type(models.TextChoices):
@@ -112,9 +114,10 @@ class StockMovement(models.Model):
     )
 
     class Meta:
+        ordering = ["-created_at"]
 
 
-class Dispensing(models.Model):
+class Dispensing(BaseModel):
     """One pharmacy transaction for a visit."""
 
     class Status(models.TextChoices):
@@ -133,13 +136,14 @@ class Dispensing(models.Model):
     notes = models.CharField(max_length=255, blank=True)
 
     class Meta:
+        ordering = ["-created_at"]
 
     @property
     def total(self):
         return sum((i.line_total for i in self.items.all()), Decimal("0"))
 
 
-class DispensingItem(models.Model):
+class DispensingItem(BaseModel):
     dispensing = models.ForeignKey(Dispensing, on_delete=models.CASCADE, related_name="items")
     # Requires the consultation app (PrescriptionItem). Remove this line until it exists.
     prescription_item = models.ForeignKey(
