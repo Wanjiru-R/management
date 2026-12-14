@@ -7,7 +7,7 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
-from core.models import BaseModel, NumberSequence
+from core.models import  NumberSequence
 
 
 class Patient(models.Model):
@@ -56,7 +56,6 @@ class Patient(models.Model):
     )
 
     class Meta:
-        ordering = ["-created_at"]
         indexes = [models.Index(fields=["last_name", "first_name"])]
 
     def __str__(self):

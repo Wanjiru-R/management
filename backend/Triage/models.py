@@ -8,13 +8,12 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone
 
-from core.models import BaseModel
 
 
-class Vitals(BaseModel):
+class Vitals(models.Model):
    
 
-    visit = models.ForeignKey("patients.Visit", on_delete=models.CASCADE, related_name="vitals")
+    visit = models.ForeignKey('patient.Visit', on_delete=models.CASCADE)
     recorded_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+"
     )
@@ -63,13 +62,13 @@ class Vitals(BaseModel):
         return flags
 
 
-class TriageAssessment(BaseModel):
+class TriageAssessment(models.Model):
     class Category(models.TextChoices):
         EMERGENCY = "emergency", "Emergency"
         URGENT = "urgent", "Urgent"
         STANDARD = "standard", "Standard"
 
-    visit = models.ForeignKey("patients.Visit", on_delete=models.CASCADE, related_name="triage_assessments")
+    visit = models.ForeignKey('patient.Visit', on_delete=models.CASCADE)
     nurse = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="triage_assessments")
     vitals = models.ForeignKey(Vitals, null=True, blank=True, on_delete=models.SET_NULL, related_name="assessments")
     chief_complaint = models.TextField()

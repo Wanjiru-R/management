@@ -9,10 +9,10 @@ from django.db.models import Q, Sum
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 
-from core.models import BaseModel
 
 
-class Drug(BaseModel):
+
+class Drug(models.Model):
     class Form(models.TextChoices):
         TABLET = "tablet", "Tablet"
         CAPSULE = "capsule", "Capsule"
@@ -56,7 +56,7 @@ class Drug(BaseModel):
         )
 
 
-class StockBatch(BaseModel):
+class StockBatch(models.Model):
     drug = models.ForeignKey(Drug, on_delete=models.PROTECT, related_name="batches")
     batch_number = models.CharField(max_length=50)
     expiry_date = models.DateField(db_index=True)
@@ -71,7 +71,6 @@ class StockBatch(BaseModel):
     )
 
     class Meta:
-        ordering = ["expiry_date", "created_at"]   # first-expiry-first-out
         constraints = [
             models.UniqueConstraint(
                 fields=["drug", "batch_number"],
@@ -92,7 +91,7 @@ class StockBatch(BaseModel):
         return self.expiry_date <= timezone.localdate()
 
 
-class StockMovement(BaseModel):
+class StockMovement(models.Model):
     """Append-only ledger: every change to stock leaves a row here."""
 
     class Type(models.TextChoices):
@@ -113,10 +112,9 @@ class StockMovement(BaseModel):
     )
 
     class Meta:
-        ordering = ["-created_at"]
 
 
-class Dispensing(BaseModel):
+class Dispensing(models.Model):
     """One pharmacy transaction for a visit."""
 
     class Status(models.TextChoices):
@@ -125,7 +123,7 @@ class Dispensing(BaseModel):
         COMPLETED = "completed", "Completed"
         CANCELLED = "cancelled", "Cancelled"
 
-    visit = models.ForeignKey("patients.Visit", on_delete=models.PROTECT, related_name="dispensings")
+    visit = models.ForeignKey('patient.Visit', on_delete=models.CASCADE)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
     dispensed_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL,
@@ -135,14 +133,13 @@ class Dispensing(BaseModel):
     notes = models.CharField(max_length=255, blank=True)
 
     class Meta:
-        ordering = ["-created_at"]
 
     @property
     def total(self):
         return sum((i.line_total for i in self.items.all()), Decimal("0"))
 
 
-class DispensingItem(BaseModel):
+class DispensingItem(models.Model):
     dispensing = models.ForeignKey(Dispensing, on_delete=models.CASCADE, related_name="items")
     # Requires the consultation app (PrescriptionItem). Remove this line until it exists.
     prescription_item = models.ForeignKey(

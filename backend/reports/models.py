@@ -4,10 +4,10 @@ from django.db import models
 from django.conf import settings
 from django.db import models
 
-from core.models import BaseModel
 
 
-class ReportRun(BaseModel):
+
+class ReportRun(models.Model):
     """Audit trail of generated or exported reports. The reports themselves are
     computed live from the other apps (see services.py), so nothing is duplicated."""
 
@@ -33,4 +33,3 @@ class ReportRun(BaseModel):
     )
 
     class Meta:
-        ordering = ["-created_at"]

@@ -7,12 +7,12 @@ from django.conf import settings
 from django.db import models
 from django.db.models import Q, Sum
 
-from core.models import BaseModel
+
 
 ZERO = Decimal("0.00")
 
 
-class Service(BaseModel):
+class Service(models.Model):
     """Price list for non-drug, non-lab charges (consultation, registration, procedures)."""
 
     class Category(models.TextChoices):
@@ -35,7 +35,7 @@ class Service(BaseModel):
         return f"{self.name} (KSh {self.price})"
 
 
-class Invoice(BaseModel):
+class Invoice(models.Model):
     class Status(models.TextChoices):
         DRAFT = "draft", "Draft"
         UNPAID = "unpaid", "Unpaid"
@@ -44,7 +44,7 @@ class Invoice(BaseModel):
         CANCELLED = "cancelled", "Cancelled"
 
     invoice_number = models.CharField(max_length=20, unique=True, editable=False)
-    visit = models.OneToOneField("patients.Visit", on_delete=models.PROTECT, related_name="invoice")
+    visit = models.ForeignKey('patient.Visit', on_delete=models.CASCADE)
     status = models.CharField(max_length=14, choices=Status.choices, default=Status.DRAFT, db_index=True)
     payer_type = models.CharField(max_length=10)     # snapshot of visit.payment_type
 
@@ -58,7 +58,6 @@ class Invoice(BaseModel):
     )
 
     class Meta:
-        ordering = ["-created_at"]
 
     def __str__(self):
         return self.invoice_number
@@ -86,7 +85,7 @@ class Invoice(BaseModel):
             self.save()
 
 
-class InvoiceItem(BaseModel):
+class InvoiceItem(models.Model):
     class Kind(models.TextChoices):
         SERVICE = "service", "Service"
         DRUG = "drug", "Medication"
@@ -119,7 +118,7 @@ class InvoiceItem(BaseModel):
         super().save(*args, **kwargs)
 
 
-class Payment(BaseModel):
+class Payment(models.Model):
     class Method(models.TextChoices):
         CASH = "cash", "Cash"
         MPESA = "mpesa", "M-Pesa"
@@ -152,7 +151,6 @@ class Payment(BaseModel):
     )
 
     class Meta:
-        ordering = ["-created_at"]
         constraints = [
             models.UniqueConstraint(
                 fields=["mpesa_receipt"],

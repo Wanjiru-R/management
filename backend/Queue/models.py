@@ -5,10 +5,10 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
-from core.models import BaseModel
 
 
-class QueueTicket(BaseModel):
+
+class QueueTicket(models.Model):
     class Department(models.TextChoices):
         TRIAGE = "triage", "Triage"
         CONSULTATION = "consultation", "Consultation"
@@ -30,9 +30,7 @@ class QueueTicket(BaseModel):
         TRANSFERRED = "transferred", "Transferred"
         CANCELLED = "cancelled", "Cancelled"
 
-    visit = models.ForeignKey(
-        "patients.Visit", on_delete=models.CASCADE, related_name="tickets"
-    )
+    visit = models.ForeignKey('patient.Visit', on_delete=models.CASCADE)
     department = models.CharField(max_length=14, choices=Department.choices)
     queue_date = models.DateField(default=timezone.localdate)
     number = models.PositiveIntegerField()          # resets daily per department
@@ -59,7 +57,6 @@ class QueueTicket(BaseModel):
     notes = models.CharField(max_length=255, blank=True)
 
     class Meta:
-        ordering = ["-priority", "created_at"]  # emergencies first, then FIFO
         constraints = [
             models.UniqueConstraint(
                 fields=["department", "queue_date", "number"],

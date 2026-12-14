@@ -13,17 +13,17 @@ from rest_framework.response import Response
 
 from accounts.models import User
 from accounts.permissions import IsAdmin, role_required
-from queueing import services as queue_services
-from queueing.models import QueueTicket
+#from queueing import services as queue_services
+#from queueing.models import QueueTicket
 
 from .filters import PatientFilter, VisitFilter
 from .models import Patient, Visit
-from .serializers import (
-    OPEN_TICKET_STATUSES,
-    PatientListSerializer,
-    PatientSerializer,
-    VisitSerializer,
-)
+# from .serializers import (
+#     OPEN_TICKET_STATUSES,
+#     PatientListSerializer,
+#     PatientSerializer,
+#     VisitSerializer,
+# )
 
 R = User.Role
 CanRegister = role_required(R.RECEPTIONIST, R.NURSE)   # admin is always allowed
@@ -77,7 +77,7 @@ class VisitViewSet(
     Emergency visits join the queue at emergency priority.
     """
 
-    serializer_class = VisitSerializer
+   # serializer_class = VisitSerializer
     filterset_class = VisitFilter
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
     search_fields = ["visit_number", "patient__first_name", "patient__last_name", "patient__patient_number"]
