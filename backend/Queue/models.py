@@ -31,7 +31,7 @@ class QueueTicket(BaseModel):
         TRANSFERRED = "transferred", "Transferred"
         CANCELLED = "cancelled", "Cancelled"
 
-    visit = models.ForeignKey('patient.Visit', on_delete=models.CASCADE)
+    visit = models.ForeignKey('patient.Visit', on_delete=models.CASCADE, related_name='tickets')
     department = models.CharField(max_length=14, choices=Department.choices)
     queue_date = models.DateField(default=timezone.localdate)
     number = models.PositiveIntegerField()          # resets daily per department

@@ -2,16 +2,16 @@ from datetime import date
 
 from rest_framework import serializers
 
-# from notifications.services import normalize_phone
-# from queueing.models import QueueTicket
+from notifications.phone import normalize_phone
+from Queue.models import QueueTicket
 
 from .models import Patient, Visit
 
-# OPEN_TICKET_STATUSES = [
-#     QueueTicket.Status.WAITING,
-#     QueueTicket.Status.CALLED,
-#     QueueTicket.Status.IN_SERVICE,
-# ]
+OPEN_TICKET_STATUSES = [
+    QueueTicket.Status.WAITING,
+    QueueTicket.Status.CALLED,
+    QueueTicket.Status.IN_SERVICE,
+]
 
 
 def _clean_phone(value):
