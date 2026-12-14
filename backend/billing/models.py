@@ -58,7 +58,6 @@ class Invoice(models.Model):
     )
 
     class Meta:
-        ordering = ["-created_at"]
 
     def __str__(self):
         return self.invoice_number
@@ -152,7 +151,6 @@ class Payment(models.Model):
     )
 
     class Meta:
-        ordering = ["-created_at"]
         constraints = [
             models.UniqueConstraint(
                 fields=["mpesa_receipt"],

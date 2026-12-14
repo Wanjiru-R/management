@@ -56,7 +56,6 @@ class Patient(models.Model):
     )
 
     class Meta:
-        ordering = ["-created_at"]
         indexes = [models.Index(fields=["last_name", "first_name"])]
 
     def __str__(self):

@@ -71,7 +71,6 @@ class StockBatch(models.Model):
     )
 
     class Meta:
-        ordering = ["expiry_date", "created_at"]   # first-expiry-first-out
         constraints = [
             models.UniqueConstraint(
                 fields=["drug", "batch_number"],
@@ -113,7 +112,6 @@ class StockMovement(models.Model):
     )
 
     class Meta:
-        ordering = ["-created_at"]
 
 
 class Dispensing(models.Model):
@@ -135,7 +133,6 @@ class Dispensing(models.Model):
     notes = models.CharField(max_length=255, blank=True)
 
     class Meta:
-        ordering = ["-created_at"]
 
     @property
     def total(self):

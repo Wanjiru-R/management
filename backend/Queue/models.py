@@ -57,7 +57,6 @@ class QueueTicket(models.Model):
     notes = models.CharField(max_length=255, blank=True)
 
     class Meta:
-        ordering = ["-priority", "created_at"]  # emergencies first, then FIFO
         constraints = [
             models.UniqueConstraint(
                 fields=["department", "queue_date", "number"],
