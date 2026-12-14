@@ -4,15 +4,15 @@ from django.db import models
 from django.conf import settings
 from django.db import models
 
-from core.models import BaseModel
 
 
-class Consultation(BaseModel):
+
+class Consultation(models.Model):
     class Status(models.TextChoices):
         IN_PROGRESS = "in_progress", "In progress"
         COMPLETED = "completed", "Completed"
 
-    visit = models.ForeignKey("patients.Visit", on_delete=models.PROTECT, related_name="consultations")
+    visit = models.ForeignKey('patient.Visit', on_delete=models.CASCADE)
     doctor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="consultations")
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.IN_PROGRESS, db_index=True)
 
@@ -33,7 +33,7 @@ class Consultation(BaseModel):
         return f"Consultation {self.visit.visit_number}"
 
 
-class Diagnosis(BaseModel):
+class Diagnosis(models.Model):
     class Kind(models.TextChoices):
         PRIMARY = "primary", "Primary"
         SECONDARY = "secondary", "Secondary"
@@ -50,7 +50,7 @@ class Diagnosis(BaseModel):
         return f"{self.icd10_code} {self.description}".strip()
 
 
-class Prescription(BaseModel):
+class Prescription(models.Model):
     class Status(models.TextChoices):
         PENDING = "pending", "Pending"
         PARTIAL = "partial", "Partially dispensed"
@@ -62,7 +62,7 @@ class Prescription(BaseModel):
     notes = models.CharField(max_length=255, blank=True)
 
 
-class PrescriptionItem(BaseModel):
+class PrescriptionItem(models.Model):
     prescription = models.ForeignKey(Prescription, on_delete=models.CASCADE, related_name="items")
     drug = models.ForeignKey("pharmacy.Drug", on_delete=models.PROTECT)
     dose = models.CharField(max_length=50)             # "1 tablet"
@@ -80,7 +80,7 @@ class PrescriptionItem(BaseModel):
         return max(self.quantity - self.quantity_dispensed, 0)
 
 
-class LabTest(BaseModel):
+class LabTest(models.Model):
     """Lab catalogue; the price feeds billing."""
 
     code = models.CharField(max_length=20, unique=True)
@@ -96,7 +96,7 @@ class LabTest(BaseModel):
         return self.name
 
 
-class LabRequest(BaseModel):
+class LabRequest(models.Model):
     class Status(models.TextChoices):
         REQUESTED = "requested", "Requested"
         SAMPLE_TAKEN = "sample_taken", "Sample collected"
@@ -117,7 +117,7 @@ class LabRequest(BaseModel):
     resulted_at = models.DateTimeField(null=True, blank=True)
 
 
-class Referral(BaseModel):
+class Referral(models.Model):
     consultation = models.ForeignKey(Consultation, on_delete=models.CASCADE, related_name="referrals")
     facility = models.CharField(max_length=150)
     specialty = models.CharField(max_length=100, blank=True)

@@ -4,7 +4,7 @@ from django.utils import timezone
 
 from billing.models import Invoice, InvoiceItem, Payment
 from consultation.models import Diagnosis
-from patients.models import Patient
+from patient.models import Patient
 from pharmacy.models import Drug
 from queueing.models import QueueTicket
 

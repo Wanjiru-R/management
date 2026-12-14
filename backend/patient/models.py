@@ -7,7 +7,7 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
-from core.models import BaseModel, NumberSequence
+from core.models import  NumberSequence
 
 
 class Patient(models.Model):

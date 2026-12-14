@@ -4,10 +4,10 @@ from django.db import models
 from django.conf import settings
 from django.db import models
 
-from core.models import BaseModel
 
 
-class SMSTemplate(BaseModel):
+
+class SMSTemplate(models.Model):
     """Message text with {placeholders}, e.g.
     'Hello {patient_name}, your visit {visit_number} is confirmed.'"""
 
@@ -20,21 +20,16 @@ class SMSTemplate(BaseModel):
         return self.name
 
 
-class SMSLog(BaseModel):
+class SMSLog(models.Model):
     class Status(models.TextChoices):
         PENDING = "pending", "Pending"
         SENT = "sent", "Sent"
         DELIVERED = "delivered", "Delivered"
         FAILED = "failed", "Failed"
 
-    patient = models.ForeignKey(
-        "patients.Patient", null=True, blank=True,
-        on_delete=models.SET_NULL, related_name="sms_logs",
-    )
-    visit = models.ForeignKey(
-        "patients.Visit", null=True, blank=True,
-        on_delete=models.SET_NULL, related_name="sms_logs",
-    )
+    patient = models.ForeignKey('patient.Patient', on_delete=models.CASCADE)
+    visit = models.ForeignKey('patient.Visit', on_delete=models.CASCADE)
+    
     template = models.ForeignKey(SMSTemplate, null=True, blank=True, on_delete=models.SET_NULL)
 
     recipient = models.CharField(max_length=20)     # +2547XXXXXXXX
@@ -59,15 +54,14 @@ class SMSLog(BaseModel):
         indexes = [models.Index(fields=["status", "created_at"])]
 
 
-class ScheduledSMS(BaseModel):
+class ScheduledSMS(models.Model):
     """Future messages: follow-up reminders, collect-your-results notices."""
 
     class Status(models.TextChoices):
         SCHEDULED = "scheduled", "Scheduled"
         SENT = "sent", "Sent"
         CANCELLED = "cancelled", "Cancelled"
-
-    patient = models.ForeignKey("patients.Patient", on_delete=models.CASCADE, related_name="scheduled_sms")
+    patient = models.ForeignKey('patient.Patient', on_delete=models.CASCADE)
     template = models.ForeignKey(SMSTemplate, on_delete=models.PROTECT)
     context = models.JSONField(default=dict, blank=True)   # extra placeholder values
     send_at = models.DateTimeField(db_index=True)

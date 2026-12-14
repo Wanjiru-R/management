@@ -22,52 +22,52 @@ class SoftDeleteManager(models.Manager):
         )
 
 
-class BaseModel(models.Model):
-   
+#class BaseModel(models.Model):
 
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-    deleted_at = models.DateTimeField(null=True, blank=True, db_index=True)
 
-    # Filled automatically from the logged-in user (see save below)
-    created_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL, null=True, blank=True, editable=False,
-        on_delete=models.SET_NULL, related_name="+",
-    )
-    updated_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL, null=True, blank=True, editable=False,
-        on_delete=models.SET_NULL, related_name="+",
-    )
+    # id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    # created_at = models.DateTimeField(auto_now_add=True)
+    # updated_at = models.DateTimeField(auto_now=True)
+    # deleted_at = models.DateTimeField(null=True, blank=True, db_index=True)
 
-    objects = SoftDeleteManager()      # hides soft-deleted rows
-    all_objects = SoftDeleteQuerySet.as_manager()   # includes them (admin, audits)
+    # # Filled automatically from the logged-in user (see save below)
+    # created_by = models.ForeignKey(
+    #     settings.AUTH_USER_MODEL, null=True, blank=True, editable=False,
+    #     on_delete=models.SET_NULL, related_name="+",
+    # )
+    # updated_by = models.ForeignKey(
+    #     settings.AUTH_USER_MODEL, null=True, blank=True, editable=False,
+    #     on_delete=models.SET_NULL, related_name="+",
+    # )
 
-    class Meta:
-        abstract = True
+    # objects = SoftDeleteManager()      # hides soft-deleted rows
+    # all_objects = SoftDeleteQuerySet.as_manager()   # includes them (admin, audits)
 
-    def save(self, *args, **kwargs):
-        user = get_current_user()
-        if user is not None and getattr(user, "is_authenticated", False):
-            if self._state.adding and self.created_by_id is None:
-                self.created_by_id = user.pk
-            self.updated_by_id = user.pk
-            fields = kwargs.get("update_fields")
-            if fields is not None:
-                kwargs["update_fields"] = {*fields, "updated_by"}
-        super().save(*args, **kwargs)
+    # class Meta:
+    #     abstract = True
 
-    def delete(self, using=None, keep_parents=False):
-        self.deleted_at = timezone.now()
-        self.save(update_fields=["deleted_at", "updated_at"])  # updated_by records who deleted
+    # def save(self, *args, **kwargs):
+    #     user = get_current_user()
+    #     if user is not None and getattr(user, "is_authenticated", False):
+    #         if self._state.adding and self.created_by_id is None:
+    #             self.created_by_id = user.pk
+    #         self.updated_by_id = user.pk
+    #         fields = kwargs.get("update_fields")
+    #         if fields is not None:
+    #             kwargs["update_fields"] = {*fields, "updated_by"}
+    #     super().save(*args, **kwargs)
 
-    def restore(self):
-        self.deleted_at = None
-        self.save(update_fields=["deleted_at", "updated_at"])
+    # def delete(self, using=None, keep_parents=False):
+    #     self.deleted_at = timezone.now()
+    #     self.save(update_fields=["deleted_at", "updated_at"])  # updated_by records who deleted
 
-    def hard_delete(self):
+    # def restore(self):
+    #     self.deleted_at = None
+    #     self.save(update_fields=["deleted_at", "updated_at"])
+
+    # def hard_delete(self):
  
-        super().delete()
+    #     super().delete()
 
 
 class NumberSequence(models.Model):

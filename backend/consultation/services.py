@@ -3,7 +3,7 @@ from django.utils import timezone
 
 from consultation.models import Consultation
 from core.models import NumberSequence
-from patients.models import Visit
+from patient.models import Visit
 from pharmacy.models import DispensingItem
 
 from .models import Invoice, InvoiceItem, Payment, Service
