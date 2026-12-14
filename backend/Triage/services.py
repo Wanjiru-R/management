@@ -1,7 +1,7 @@
 from django.db import transaction
 
 from queueing import services as queue_services
-from queueing.models import QueueTicket
+from Queue.models import QueueTicket
 
 from .models import TriageAssessment, Vitals
 

@@ -6,7 +6,7 @@ from billing.models import Invoice, InvoiceItem, Payment
 from consultation.models import Diagnosis
 from patient.models import Patient
 from pharmacy.models import Drug
-from queueing.models import QueueTicket
+from Queue.models import QueueTicket
 
 from .models import ReportRun
 
