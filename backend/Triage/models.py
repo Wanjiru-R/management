@@ -1,4 +1,5 @@
 from django.db import models
+from core.models import BaseModel
 
 # Create your models here.
 from decimal import Decimal
@@ -10,7 +11,7 @@ from django.utils import timezone
 
 
 
-class Vitals(models.Model):
+class Vitals(BaseModel):
    
 
     visit = models.ForeignKey('patient.Visit', on_delete=models.CASCADE)
@@ -62,7 +63,7 @@ class Vitals(models.Model):
         return flags
 
 
-class TriageAssessment(models.Model):
+class TriageAssessment(BaseModel):
     class Category(models.TextChoices):
         EMERGENCY = "emergency", "Emergency"
         URGENT = "urgent", "Urgent"

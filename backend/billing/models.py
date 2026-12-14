@@ -1,4 +1,5 @@
 from django.db import models
+from core.models import BaseModel
 
 # Create your models here.
 from decimal import Decimal
@@ -12,7 +13,7 @@ from django.db.models import Q, Sum
 ZERO = Decimal("0.00")
 
 
-class Service(models.Model):
+class Service(BaseModel):
     """Price list for non-drug, non-lab charges (consultation, registration, procedures)."""
 
     class Category(models.TextChoices):
@@ -35,7 +36,7 @@ class Service(models.Model):
         return f"{self.name} (KSh {self.price})"
 
 
-class Invoice(models.Model):
+class Invoice(BaseModel):
     class Status(models.TextChoices):
         DRAFT = "draft", "Draft"
         UNPAID = "unpaid", "Unpaid"
@@ -58,6 +59,7 @@ class Invoice(models.Model):
     )
 
     class Meta:
+        ordering = ["-created_at"]
 
     def __str__(self):
         return self.invoice_number
@@ -85,7 +87,7 @@ class Invoice(models.Model):
             self.save()
 
 
-class InvoiceItem(models.Model):
+class InvoiceItem(BaseModel):
     class Kind(models.TextChoices):
         SERVICE = "service", "Service"
         DRUG = "drug", "Medication"
@@ -118,7 +120,7 @@ class InvoiceItem(models.Model):
         super().save(*args, **kwargs)
 
 
-class Payment(models.Model):
+class Payment(BaseModel):
     class Method(models.TextChoices):
         CASH = "cash", "Cash"
         MPESA = "mpesa", "M-Pesa"
@@ -151,6 +153,7 @@ class Payment(models.Model):
     )
 
     class Meta:
+        ordering = ["-created_at"]
         constraints = [
             models.UniqueConstraint(
                 fields=["mpesa_receipt"],

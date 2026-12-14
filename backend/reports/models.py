@@ -1,4 +1,5 @@
 from django.db import models
+from core.models import BaseModel
 
 # Create your models here.
 from django.conf import settings
@@ -7,7 +8,7 @@ from django.db import models
 
 
 
-class ReportRun(models.Model):
+class ReportRun(BaseModel):
     """Audit trail of generated or exported reports. The reports themselves are
     computed live from the other apps (see services.py), so nothing is duplicated."""
 
@@ -33,3 +34,4 @@ class ReportRun(models.Model):
     )
 
     class Meta:
+        ordering = ["-created_at"]

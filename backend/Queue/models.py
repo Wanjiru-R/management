@@ -1,4 +1,5 @@
 from django.db import models
+from core.models import BaseModel
 
 # Create your models here.
 from django.conf import settings
@@ -8,7 +9,7 @@ from django.utils import timezone
 
 
 
-class QueueTicket(models.Model):
+class QueueTicket(BaseModel):
     class Department(models.TextChoices):
         TRIAGE = "triage", "Triage"
         CONSULTATION = "consultation", "Consultation"
@@ -57,6 +58,7 @@ class QueueTicket(models.Model):
     notes = models.CharField(max_length=255, blank=True)
 
     class Meta:
+        ordering = ["-priority", "created_at"]  # emergencies first, then FIFO
         constraints = [
             models.UniqueConstraint(
                 fields=["department", "queue_date", "number"],

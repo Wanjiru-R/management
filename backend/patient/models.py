@@ -1,4 +1,5 @@
 from django.db import models
+from core.models import BaseModel
 
 # Create your models here.
 from datetime import date
@@ -10,7 +11,7 @@ from django.utils import timezone
 from core.models import  NumberSequence
 
 
-class Patient(models.Model):
+class Patient(BaseModel):
     class Sex(models.TextChoices):
         MALE = "M", "Male"
         FEMALE = "F", "Female"
@@ -56,6 +57,7 @@ class Patient(models.Model):
     )
 
     class Meta:
+        ordering = ["-created_at"]
         indexes = [models.Index(fields=["last_name", "first_name"])]
 
     def __str__(self):
@@ -81,7 +83,7 @@ class Patient(models.Model):
         super().save(*args, **kwargs)
 
 
-class Visit(models.Model):
+class Visit(BaseModel):
    
 
     class VisitType(models.TextChoices):
