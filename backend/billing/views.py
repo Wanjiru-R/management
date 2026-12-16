@@ -1,6 +1,6 @@
 from django.shortcuts import render
 
-# Create your views here.
+
 from django.conf import settings
 from django.db import transaction
 from django_filters.rest_framework import DjangoFilterBackend
@@ -39,7 +39,7 @@ class InvoiceViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.
 
     @action(detail=False, methods=["post"])
     def generate(self, request):
-        """Build or top up the invoice for a visit at billing."""
+    
         s = GenerateInvoiceSerializer(data=request.data)
         s.is_valid(raise_exception=True)
         invoice = build_invoice(s.validated_data["visit"], request.user)
@@ -93,7 +93,7 @@ class PaymentViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.
     ordering_fields = ["created_at", "paid_at", "amount"]
 
     def create(self, request):
-        """Cash, card, SHA and insurance: recorded as paid immediately."""
+      
         s = ManualPaymentSerializer(data=request.data)
         s.is_valid(raise_exception=True)
         d = s.validated_data

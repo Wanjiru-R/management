@@ -16,10 +16,7 @@ from .serializers import (
 
 
 class QueueTicketViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
-    """Lists default to today's tickets; pass ?queue_date=YYYY-MM-DD for another day.
-
-    Completing a ticket here only closes the ticket. Moving the *visit* to its next
-    department happens in the triage, consultation, pharmacy and billing endpoints."""
+   
 
     queryset = QueueTicket.objects.select_related("visit__patient")
     serializer_class = QueueTicketSerializer

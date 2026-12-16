@@ -10,14 +10,14 @@ from .serializers import DateRangeSerializer, DiagnosesQuerySerializer
 
 
 def _count(data):
-    """Row count to store in the ReportRun log."""
+  
     if isinstance(data, list):
         return len(data)
     return sum(len(v) for v in data.values() if isinstance(v, list))
 
 
 class ReportViewSet(viewsets.ViewSet):
-    """Every report call is recorded in ReportRun (who ran it, with which parameters)."""
+  
 
     def _params(self, request, serializer_class=DateRangeSerializer):
         s = serializer_class(data=request.query_params)

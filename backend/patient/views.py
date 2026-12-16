@@ -41,9 +41,7 @@ class VisitViewSet(
     mixins.CreateModelMixin, mixins.ListModelMixin, mixins.RetrieveModelMixin,
     viewsets.GenericViewSet,
 ):
-    """Registering a visit puts the patient straight into the triage queue
-    (emergencies go to consultation with top priority)."""
-
+    
     queryset = Visit.objects.select_related("patient")
     serializer_class = VisitSerializer
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]

@@ -44,8 +44,7 @@ class ConsultationViewSet(viewsets.ModelViewSet):
 
     @action(detail=True, methods=["post"])
     def complete(self, request, pk=None):
-        """Close the consultation and send the patient to pharmacy (if anything was
-        prescribed) or straight to billing."""
+        
         consultation = self.get_object()
         if consultation.status != Consultation.Status.IN_PROGRESS:
             raise ValidationError("This consultation is not in progress.")
