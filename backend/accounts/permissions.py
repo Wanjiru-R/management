@@ -6,10 +6,7 @@ R = User.Role
 
 
 def role_required(*roles):
-    """Build a DRF permission class allowing only the given roles (admin always allowed).
-
-    Usage:  permission_classes = [role_required(R.DOCTOR, R.NURSE)]
-    """
+    
 
     class _RolePermission(BasePermission):
         def has_permission(self, request, view):
