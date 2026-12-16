@@ -7,8 +7,7 @@ from .models import NumberSequence
 
 
 class BaseModelAdmin(admin.ModelAdmin):
-    """Inherit from this for every MediFlow model: shows soft-deleted rows,
-    adds a Restore action, and locks the audit fields."""
+
 
     readonly_fields = ("created_at", "updated_at", "deleted_at", "created_by", "updated_by")
     actions = ["restore_selected"]

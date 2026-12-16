@@ -21,8 +21,7 @@ PRIORITY_BY_CATEGORY = {
 
 
 class VitalsViewSet(viewsets.ModelViewSet):
-    """Record or correct vitals on their own (e.g. a repeat reading)."""
-
+   
     queryset = Vitals.objects.select_related("visit__patient")
     serializer_class = VitalsSerializer
     filter_backends = [DjangoFilterBackend]
@@ -34,8 +33,7 @@ class VitalsViewSet(viewsets.ModelViewSet):
 
 
 class TriageAssessmentViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
-    """POST once per patient: saves vitals + assessment, then moves the visit to the
-    consultation queue with a priority taken from the triage category."""
+  
 
     queryset = TriageAssessment.objects.select_related("visit__patient", "vitals")
     serializer_class = TriageAssessmentSerializer
