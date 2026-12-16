@@ -1,29 +1,33 @@
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import BasePermission
 
 from .models import User
 
-R = User.Role
 
+class PasswordChangeNotRequired(BasePermission):
+   
 
-def role_required(*roles):
-    
-
-    class _RolePermission(BasePermission):
-        def has_permission(self, request, view):
-            u = request.user
-            return bool(
-                u
-                and u.is_authenticated
-                and (u.role == R.ADMIN or u.role in roles)
+    def has_permission(self, request, view):
+        user = request.user
+        if user and user.is_authenticated and user.must_change_password:
+            raise PermissionDenied(
+                detail="You must change your temporary password before continuing.",
+                code="password_change_required",
             )
-
-    _RolePermission.__name__ = "Role_" + "_".join(roles)
-    return _RolePermission
+        return True
 
 
-IsAdmin = role_required()
-IsFrontDesk = role_required(R.RECEPTIONIST)
-IsClinical = role_required(R.NURSE, R.DOCTOR)
-IsDoctor = role_required(R.DOCTOR)
-IsPharmacy = role_required(R.PHARMACIST)
-IsBilling = role_required(R.CASHIER)
+def roles_required(*roles):
+   
+    class HasRole(BasePermission):
+        message = "Your role does not have access to this resource."
+
+        def has_permission(self, request, view):
+            user = request.user
+            return bool(user and user.is_authenticated and user.role in roles)
+
+    HasRole.__name__ = "HasRole_" + "_".join(roles)
+    return HasRole
+
+
+IsAdminRole = roles_required(User.Role.ADMIN)
