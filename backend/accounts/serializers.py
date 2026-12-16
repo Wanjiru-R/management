@@ -32,7 +32,6 @@ def generate_temp_password(length=12):
 
 
 class UserSerializer(serializers.ModelSerializer):
-    """Read-only representation sent to the frontend."""
 
     full_name = serializers.CharField(read_only=True)
     role_label = serializers.CharField(source="get_role_display", read_only=True)
@@ -69,7 +68,6 @@ class UserSerializer(serializers.ModelSerializer):
 
 
 class DirectorySerializer(serializers.ModelSerializer):
-    """Minimal staff info any signed-in user may see (e.g. the triage 'Forward to' list)."""
 
     full_name = serializers.CharField(read_only=True)
     role_label = serializers.CharField(source="get_role_display", read_only=True)
@@ -141,7 +139,6 @@ class StaffWriteSerializer(serializers.ModelSerializer):
 
 
 class ProfileSerializer(serializers.ModelSerializer):
-    """What a user may edit about themselves."""
 
     class Meta:
         model = User
@@ -175,7 +172,6 @@ class ChangePasswordSerializer(serializers.Serializer):
 
 
 class StaffTokenObtainPairSerializer(TokenObtainPairSerializer):
-    """Email + password login. The response also carries the user so the SPA needs no extra call."""
 
     @classmethod
     def get_token(cls, user):

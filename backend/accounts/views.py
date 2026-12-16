@@ -208,7 +208,6 @@ class UserViewSet(viewsets.ModelViewSet):
 class StaffDirectoryView(ListAPIView):
     """
     GET /staff/directory/?role=doctor,nurse
-    Any signed-in user can list active colleagues (for 'Forward to', 'Call next' room pickers).
     """
 
     serializer_class = DirectorySerializer
