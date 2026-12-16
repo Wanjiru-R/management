@@ -176,7 +176,7 @@ class DispensingViewSet(
     # ---- actions ------------------------------------------------------------
     @action(detail=True, methods=["get"])
     def outstanding(self, request, pk=None):
-        """What is still to be handed over for this visit."""
+      
         d = self.get_object()
         rows = [
             {
@@ -211,7 +211,7 @@ class DispensingViewSet(
     @action(detail=True, methods=["post"])
     @transaction.atomic
     def finalize(self, request, pk=None):
-        """Close with whatever was dispensed (e.g. out of stock) and send to billing."""
+       
         d = self.get_object()
         self._require_open(d)
         d.status = Dispensing.Status.COMPLETED

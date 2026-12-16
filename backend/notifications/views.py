@@ -1,6 +1,6 @@
 from django.shortcuts import render
 
-# Create your views here.
+
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters, mixins, status, viewsets
 from rest_framework.decorators import action
@@ -32,8 +32,7 @@ class SMSTemplateViewSet(viewsets.ModelViewSet):
 
 
 class SMSLogViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
-    """Read-only history. POST /send/ queues a message; delivery is done by the SMS
-    provider worker, which picks up rows with status 'pending'."""
+  
 
     queryset = SMSLog.objects.select_related("patient", "visit")
     serializer_class = SMSLogSerializer
