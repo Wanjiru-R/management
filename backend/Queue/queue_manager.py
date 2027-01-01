@@ -36,7 +36,6 @@ RULES = {
 class QueueManager:
     _observers = []
 
-    # ---- Observer plumbing -------------------------------------------------
     @classmethod
     def attach(cls, observer):
         if not any(type(o) is type(observer) for o in cls._observers):
@@ -157,7 +156,7 @@ class QueueManager:
         """Close the visit's open tickets, move the visit to `status`, and (if
         `department` is given) issue a ticket in the next department."""
         if status:
-            advance(visit, status)  # raises if the move is illegal
+            advance(visit, status) 
         closing = T.Status.CANCELLED if status == Visit.Status.CANCELLED else T.Status.COMPLETED
         now = timezone.now()
         for t in T.objects.filter(visit=visit, status__in=OPEN_STATUSES):
