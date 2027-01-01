@@ -1,10 +1,6 @@
 from django.contrib import admin
-
-
 from core.admin import BaseModelAdmin
-
 from .models import QueueTicket
-
 
 @admin.register(QueueTicket)
 class QueueTicketAdmin(BaseModelAdmin):
