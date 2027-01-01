@@ -1,11 +1,8 @@
 from rest_framework import serializers
-
 from patient.models import Visit
 
 from .models import QueueTicket
 from .queue_manager import QueueManager
-
-
 class QueueTicketSerializer(serializers.ModelSerializer):
     patient_name = serializers.CharField(source="visit.patient.full_name", read_only=True)
     patient_number = serializers.CharField(source="visit.patient.patient_number", read_only=True)
