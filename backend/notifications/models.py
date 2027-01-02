@@ -9,9 +9,7 @@ from django.db import models
 
 
 class SMSTemplate(BaseModel):
-    """Message text with {placeholders}, e.g.
-    'Hello {patient_name}, your visit {visit_number} is confirmed.'"""
-
+  
     code = models.SlugField(max_length=60, unique=True)   # e.g. "visit_registered"
     name = models.CharField(max_length=100)
     body = models.TextField()
@@ -56,7 +54,6 @@ class SMSLog(BaseModel):
 
 
 class ScheduledSMS(BaseModel):
-    """Future messages: follow-up reminders, collect-your-results notices."""
 
     class Status(models.TextChoices):
         SCHEDULED = "scheduled", "Scheduled"
